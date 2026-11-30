@@ -40,7 +40,7 @@ The material you are supposed to work through each day is a chapter in the book.
 
 There will be three days of working through the chapters (Monday - Wednesday).
 
-Monday [Chapter 8]((week3/gene_expression.qmd)) Tuesday [Chapter 9]((week3/clustering.qmd)) Wednesday [Chapter 10]((week1/pca_and_dge.qmd)),
+Monday [Chapter 8](gene_expression.qmd) Tuesday [Chapter 9](clustering.qmd) Wednesday [Chapter 10](pca_and_dge.qmd),
 
 We will mostly work on data associated with the paper [ABA Is Required for Plant Acclimation to a Combination of Salt and Heat Stress](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0147625) by Suzuki et al. from 2016.
 
@@ -57,7 +57,7 @@ You need to hand in a script file called **rnaseq_functions.R** that should cont
  
  The script should also contain a function called `run_tests()` that runs each of the functions with appropriate input to test them.
 
-The code-review (peer-feedback via [Brightspace](https://brightspace.wur.nl/)) is due Thursday at 13:00. Instructions for how to give feedback can be found in [Chapter 3]((week1/day3.qmd)). The items we expect you to give feedback on as well.
+The code-review (peer-feedback via [Brightspace](https://brightspace.wur.nl/)) is due Thursday at 13:00. Instructions for how to give feedback can be found in [Chapter 3](week1/day3.qmd). The items we expect you to give feedback on as well.
 
 ### The exam
 
