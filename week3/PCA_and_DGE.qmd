@@ -189,10 +189,10 @@ pca_plot <- function(logcounts, coldata, center, scale) {
 
 # Build the 4 plots for the different combinations of centering and scaling, to be plotted in a 2x2 grid
 
-pFF <- make_pca_plot(logcounts_genes3, coldata, center = F, scale = F)
-pTF <- make_pca_plot(logcounts_genes3, coldata, center = T, scale = F)
-pFT <- make_pca_plot(logcounts_genes3, coldata, center = F, scale = T)
-pTT <- make_pca_plot(logcounts_genes3, coldata, center = T, scale = T)
+pFF <- pca_plot(logcounts_genes3, coldata, center = F, scale = F)
+pTF <- pca_plot(logcounts_genes3, coldata, center = T, scale = F)
+pFT <- pca_plot(logcounts_genes3, coldata, center = F, scale = T)
+pTT <- pca_plot(logcounts_genes3, coldata, center = T, scale = T)
 
 # Arrange in a 2x2 grid using the patchwork library
 if (!requireNamespace("patchwork", quietly = TRUE)) 
