@@ -42,7 +42,9 @@ jobs:
             gdal-bin \
             libcurl4-openssl-dev \
             libfontconfig1-dev \
-            libx11-dev
+            libx11-dev \
+            libglpk-dev \
+            libxml2-dev
           sudo fc-cache -fv
 
       - name: Install R
