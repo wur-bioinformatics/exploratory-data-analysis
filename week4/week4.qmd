@@ -21,11 +21,11 @@ Similar to previous weeks, the first three days are intended to work through the
 
 The content of the first three days is as follows:
 
--   **Monday**: Dealing with errors and outliers
+-   **Monday (Day 1)**: Dealing with errors and outliers
 
--   **Tuesday**: Exploring genetic and phenotypic diversity in *Arabidopsis thaliana*
+-   **Tuesday (Day 2)**: Visualising genetic and phenotypic diversity in *Arabidopsis thaliana*
 
--   **Wednesday**: (if needed) Completion of the data analysis from Tuesday / String operations
+-   **Wednesday (Day 3)**: String operations
 
 ## The assignment
 As for the previous weeks, there is an assignment due on Wednesday evening (23:59), which forms the basis of the peer-review exercise on Thursday. 
