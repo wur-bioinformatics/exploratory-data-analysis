@@ -166,7 +166,7 @@ We will then make some comparisons between using the random set of 10K SNPs, or 
 
 :::
 
-The last of these exercises is challenging: it requires first calculating the MAF values for the two datasets, and then visualising the distribution of these MAF values over the 10K SNPs. *Hint*: use `plot(density(----))` to get a simple density plot of the MAF values.
+The last of these exercises is somewhat challenging: it requires first calculating the MAF values for the two datasets, and then visualising the distribution of these MAF values over the 10K SNPs. *Hint*: use `plot(density(----))` to get a simple density plot of the MAF values.
 
 If you are unable to complete these steps yourself (after a reasonable attempt), please check Brightspace for code to complete exercise 1 (filename `exercise12.1.R`). If it is not yet visible, please raise your hand.
 
@@ -186,10 +186,12 @@ table(accession_data$Collector)
 ```
 
 ::: {#exr-ref_allele}
-## Extra question
+## Reference accession
 
 -   Which accession carries the reference allele at all sites? How can we check this?
 :::
+
+If you are unable to complete this exercise yourself (after a reasonable attempt), please check Brightspace for code (filename `exercise12.2.R`). If it is not yet visible, please raise your hand.
 
 ## Choosing colour palettes {#sec-wk4d2_colpal}
 
@@ -236,6 +238,8 @@ We will be using `Set1` from the `RColorBrewer` package, which corresponds close
 -   Amend the 'Set1' palette as needed, to create a **named** colour vector with the *same* colours in the *same* order as was used in the Cell 2016 paper (e.g. Relicts should be red, Admixed should be black etc.)
 :::
 
+If you are unable to complete this exercise yourself (after a reasonable attempt), please check Brightspace for code (filename `exercise12.3.R`). If it is not yet visible, please raise your hand.
+
 ## Visualising geo-reference data {#sec-wk4d2_mapview}
 
 One of the nice features of this dataset is the inclusion of latitute and longitude information for each of the accessions. We will be using the R package `mapview` to visualise the data, to see where the accessions were originally collected, and colour these by e.g. the admixture group or (out of interest) the sequence provided (who did the sequencing or genotyping work). If time allows, we will also colour by the flowering time phenotype.
@@ -248,12 +252,54 @@ library(mapview)
 mapView(breweries)
 ```
 
-First, try to map the latitude and longitude columns from the accessions data. We will use the argument `crs = 4326` to specify that the co-ordinates are using the standard geo-referencing system (an assumption!). We also turn off the grid using `grid = FALSE`. Note that the column names for longitude and latitude are `long` and `lat`:
+Note that if you see a strange background with a watermark "API KEY REQUIRED", you may need to run the following code (work-around until the R leaflet package becomes updated..):
+
+```{r}
+mapview::mapviewOptions(basemaps = c("Esri.WorldGrayCanvas","Stadia.AlidadeSmoothDark","OpenStreetMap", "Esri.WorldImagery", "OpenTopoMap"))
+```
+
+Then re-run the `mapView(breweries)` command.
+
+We will now try to map the latitude and longitude columns from the accessions data. We will use the argument `crs = 4326` to specify that the co-ordinates are using the standard geo-referencing system (an assumption!). We also turn off the grid using `grid = FALSE`. 
+
+Let's check the column headers of accession_data again:
+```{r}
+colnames(accession_data)
+```
+
+So the column names for longitude and latitude are `Longitude` and `Latitude`, which we pass to arguments `xcol` and `ycol`:
 
 ```{r}
 #| eval: false
 mapView(x = accession_data,
-        xcol = "long", ycol = "lat", 
+        xcol = "Longitude", ycol = "Latitude", 
+        crs = 4326, grid = FALSE)
+```
+
+```{r}
+#| echo: false
+message("Error in data[[y]] * aspect : non-numeric argument to binary operator")
+```
+
+We need to check the data again, it sounds like we are passing non-numeric data perhaps?
+
+```{r}
+str(accession_data)
+```
+
+Indeed, we can see that the Latitute and Longitude columns are currently `chr` (character), while we need them to be numeric. We can fix this using `as.numeric()`:
+
+```{r}
+accession_data$Longitude <- as.numeric(accession_data$Longitude)
+accession_data$Latitude <- as.numeric(accession_data$Latitude)
+```
+
+Try again with the `mapView` call:
+
+```{r}
+#| eval: false
+mapView(x = accession_data,
+        xcol = "Longitude", ycol = "Latitude", 
         crs = 4326, grid = FALSE)
 ```
 
@@ -263,17 +309,22 @@ message("Error in st_as_sf.data.frame(data, coords = c(x, y), remove = FALSE, cr
   missing values in coordinates not allowed")
 ```
 
-Unfortunately, the `mapview::mapView` function is not able to handle missing values!
+In many cases, R functions have an argument `na.rm` to allow you to control the behaviour of the function when missing values are present. Unfortunately, the `mapview::mapView` function is not able to handle missing values, and there is no way to tell the function to ignore them. Instead, we have to remove them:
 
-::: {#exr-mapview}
-### mapview plot
+```{r}
+accession_data2 <- accession_data[!is.na(accession_data$Longitude) & !is.na(accession_data$Latitude),]
+```
 
--   Make a copy of accession_data without missing values for the GPS co-ordinates. Use the `mapview::mapView` function to visualise the accessions, using default colour settings (using function call above).
+Try again with `mapView`:
 
--   If this is (still) not working, try to figure out what is going wrong. For example, Google your Error message to try to solve the issue.
-:::
+```{r}
+#| eval: false
+mapView(x = accession_data2,
+        xcol = "Longitude", ycol = "Latitude", 
+        crs = 4326, grid = FALSE)
+```
 
-As you can see, there may still be some unexpected issues that come up when trying to use this package (although these may also have been solved by a package update by the time you attempt this exercise). If you are still stuck here *after* a decent attempt at trying to solve the issue yourself, you can use the R code available via Brightspace. If it is not yet visible, please raise your hand.
+All going well, it should have worked now! Now that we have a working version (hopefully!), it is time to apply the colour palette we developed to visualise the admixture groups.
 
 ::: {#exr-mapview2}
 ### mapview plot
