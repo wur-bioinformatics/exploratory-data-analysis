@@ -41,9 +41,9 @@ book:
         - week3/PCA_and_DGE.qmd
     - part: week4/week4.qmd
       chapters: 
-        - week4/errors_outliers.qmd
-        - week4/arabidopsis_gwas.qmd
-        - week4/string_operations.qmd
+        - week4/day1_errors_outliers.qmd
+        - week4/day2_arabidopsis.qmd
+        - week4/day3_string_operations.qmd
     - part: appendices/appendices.qmd
       chapters:
         - appendices/base-r-cheatsheet.qmd
