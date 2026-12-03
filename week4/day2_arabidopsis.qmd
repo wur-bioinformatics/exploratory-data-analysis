@@ -74,10 +74,19 @@ As usual, it's convenient to make a new folder where all datasets has been saved
 -   First, check out the structure of the SNP data using the `h5ls()` function:
 
 ```{r}
+#| eval: false
 rhdf5::h5ls("imputed_snps_binary.hdf5")
 ```
 
-So there are 10,709,949 SNPs scored per accession, which is more than we can easily handle. We can read in the SNP positions and the accession names using the `h5read()` function:
+```{r}
+#| echo: false
+cat("  group       name       otype  dclass             dim
+0     / accessions H5I_DATASET  STRING            1135
+1     /  positions H5I_DATASET INTEGER        10709949
+2     /       snps H5I_DATASET INTEGER 1135 x 10709949")
+```
+
+So there are 10.7 million SNPs scored per accession, which is more than we can easily handle. We can read in the SNP positions and the accession names using the `h5read()` function:
 
 ```{r}
 accessions <- rhdf5::h5read("imputed_snps_binary.hdf5","accessions")
@@ -137,17 +146,19 @@ system.time(SNP_random <- rhdf5::h5read("imputed_snps_binary.hdf5","snps",
 ```{r}
 #| echo: false
 cat("   user  system elapsed 
-  11.83    1.66   15.62 ")
+ 47.481   0.264  47.748 ")
 ```
 
 -   Give meaningful row and column names to `SNP_random` and save it as an .RDS file using the `saveRDS()` function.
 
-We are now going to repeat this procedure, but instead of randomly taking 10k separate SNP positions, we are going to sample 10K SNPs in **chunks** instead, with these chunks evenly spaced over the whole genome at 200 different points along the genome. This should be a somewhat faster way to access the data. As an exercise, we will then make some comparisons between using the random set of 10K SNPs, or this non-random set taken in chunks.
+We are now going to repeat this procedure, but instead of randomly taking 10k separate SNP positions, we are going to sample 10K SNPs in **chunks** instead, with these chunks evenly spaced over the whole genome at 200 different points along the genome. This should be a somewhat faster way to access the data. 
+
+We will then make some comparisons between using the random set of 10K SNPs, or this new set taken in chunks.
 
 ::: {#exr-subsetdata}
 ### Subsetting data
 
--   Try to generate this alternative subset yourself, noting how much time it takes to read in 10K SNPs when they are read in chunks rather than singly.
+-   Try to generate this alternative subset yourself, noting how much time it takes to read in 10K SNPs when they are read in chunks rather than singly. As before, save the file with a suitable filename e.g. `SNP_chunks.RDS`
 
 -   Make a plot of the positions of the random set of SNPs and the SNPs read in chunks.
 
@@ -155,9 +166,9 @@ We are now going to repeat this procedure, but instead of randomly taking 10k se
 
 :::
 
-The last of these exercises is challenging: it requires first calculating the MAF values for the two datasets, and then visualising the distribution of these MAF values over the 10K SNPs. *Hint*: use `plot(density(----))` to get a simple density plot of the MAF values. You could also use a boxplot or (better still) a violin plot if you like.
+The last of these exercises is challenging: it requires first calculating the MAF values for the two datasets, and then visualising the distribution of these MAF values over the 10K SNPs. *Hint*: use `plot(density(----))` to get a simple density plot of the MAF values.
 
-If you are unable to complete these steps yourself (after a reasonable attempt), please check Brightspace for code to complete exercise 1. If it is not yet visible, please raise your hand.
+If you are unable to complete these steps yourself (after a reasonable attempt), please check Brightspace for code to complete exercise 1 (filename `exercise12.1.R`). If it is not yet visible, please raise your hand.
 
 ## Accession data {#sec-wk4d2_accession_data}
 
@@ -171,7 +182,7 @@ head(accession_data)
 Out of interest, do you recognise any of the collectors?
 
 ```{r}
-table(accession_data$collector)
+table(accession_data$Collector)
 ```
 
 ::: {#exr-ref_allele}
