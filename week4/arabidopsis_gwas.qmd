@@ -1,5 +1,5 @@
 ---
-title: "Genotypic data, colour schemes and GWAS"
+title: "Exploring genetic diversity in Arabidopsis thaliana"
 author: "Peter Bourke"
 execute:
   eval: FALSE
@@ -7,7 +7,9 @@ execute:
 
 ## Introduction {#sec-wk4d2_intro}
 
-This chapter follows a data-driven approach: we will be working with a large genotypic dataset (SNP markers) with accompanying meta-data, and a linked phenotypic dataset of flowering time in *A. thaliana*. You will gain some experience with data subsetting, data curation and visualisation, with some focus on the choice of colour schemes. Familiar techniques like PCA will be used (already covered in week 3), followed by some possibly less familiar techniques (genome-wide association study). As we will be using data from a previously-published study, part of today's exercises will try to replicate some of the figures from the publication itself.
+This chapter follows a data-driven approach: we will be working with a large genotypic dataset (SNP markers) with accompanying meta-data that we will be using. 
+
+You will gain experience with data subsetting, data curation and visualisation, with some extra focus on the choice of colour schemes.
 
 ## Install R packages (dependencies) {#sec-wk4d2_installdep}
 
@@ -30,26 +32,25 @@ if(!requireNamespace("rhdf5", quietly = TRUE)) BiocManager::install("rhdf5")
 if(!requireNamespace("RColorBrewer", quietly = TRUE)) install.packages("RColorBrewer")
 if(!requireNamespace("mapview", quietly = TRUE)) install.packages("mapview")
 if(!requireNamespace("ggplot2", quietly = TRUE)) install.packages("ggplot2")
-if(!requireNamespace("statgenGWAS", quietly = TRUE)) install.packages("statgenGWAS")
 ```
 
 ## Downloading Data {#sec-wk4d2_download_data}
 
-All the data that we will be using today is publicly available and free to download, and is connected to the 2016 Cell paper "1,135 genomes reveal the global pattern of polymorphism in *Arabidopsis thaliana*" [@alonso2016]. The genotype data in particular is quite large (\> 900 Mb), most of which we won't use. If storage space is an issue for you, you can also work with the subset(s) of the genotype files that we will be generating.
+All the data that we will be using today is publicly available and free to download, and is connected to the 2016 Cell paper "1,135 genomes reveal the global pattern of polymorphism in *Arabidopsis thaliana*" [@alonso2016]. The genotype data is quite large (\> 900 Mb), most of which we won't use. If storage space is an issue for you, you can also work with the subset(s) of the genotype files that we will be generating (from Brightspace).
 
 ### Genotypes {#sec-wk4d2_geno}
 
-You can download the SNP genotype data from the 1001genomes.org website via the following link: <https://1001genomes.org/data/GMI-MPI/releases/v3.1/SNP_matrix_imputed_hdf5/>
+You can download the SNP genotype data from the 1001genomes.org website via the following link: <https://1001genomes.org/data/GMI-MPI/releases/current/SNP_matrix_imputed_hdf5/>
 
-The large tarball (1001_SNP_MATRIX.tar.gz) is the relevant directory to download. You will need to extract this compressed folder to access the 'imputed_snps_binary.hdf5' file that we will be using. These will be made available via Brightspace in the coming hour.
+The large tarball (1001_SNP_MATRIX.tar.gz) is the relevant directory to download. You will need to extract this compressed folder to access the 'imputed_snps_binary.hdf5' file that we will be using. These will also be made available via Brightspace if you need.
 
 ### Accessions list {#sec-wk4d2_acclist}
 
 The list of accessions associated with the SNP data is on the same website:
 
-<https://1001genomes.org/accessions.html>
+<https://1001genomes.org/1135/accessions.html>
 
-Scroll down to the bottom of the '1135 Accessions Final Set' tab and click on "Download complete list (CSV)"
+At the top of the page, click on "Download CSV" to download the metadata.
 
 ### Phenotypes {#sec-wk4d2_pheno}
 
@@ -57,9 +58,12 @@ The flowering time phenotypes for this *Arabidopsis* panel that we will be worki
 
 <https://arapheno.1001genomes.org/study/12/>
 
-Download both the FT10 and FT16 datasets; this can be done in one step using the download button above the table (and select the CSV option):
+Download both the FT10 and FT16 datasets; this can be done in one step using the download button above the table (and then selecting the CSV option):
 
 ![](images/download_FT.png){fig-align="center" width="600"}
+
+You should see a file called "values.csv" in your Downloads folder. Do you think this file could have been given a better filename by the original researchers?
+
 
 ## Data overview {#sec-wk4d2_data_overview}
 
@@ -92,13 +96,13 @@ for(i in 1:10){
 }
 ```
 
-In today's example, we will be looking at the effect of different subsetting / data simplification strategies on the results we obtain (mainly in terms of population genetics).
+In today's example, we will look at the effect of different subsetting / data simplification strategies on the distribution of minor allele frequency (MAF).
 
 ## Subsetting the SNP data {#sec-wk4d2_subsetting_data}
 
 To handle this "big-dataset" and generate results quickly, we are going to use a subset of the SNP data today, sampling 10k SNPs from the total set to work with.
 
-For consistency between our results, let's set a random number generator seed e.g. 1234:
+For consistency between our results, let's first set a random number generator seed e.g. 1234:
 
 ```{r}
 set.seed(1234)
@@ -108,12 +112,12 @@ This ensures that our results will be identical (i.e. the results generated here
 
 Our first approach is to randomly `sample()` ten thousand SNPs.
 
-Save this (pseudo-random) selection in an object called `snp_index`, using something like the following code (completed of course!):
+Save this (random) selection in an object called `snp_index`, using something like the following code:
 
 ```{r}
 #| eval: false
 nSNP <- 1e4 #target total number of SNPs.
-snp_index <- NA #you need to replace this with R code that samples 1e4 SNPs!
+snp_index <- sample() #you need to replace this with R code that samples 1e4 SNPs!
 ```
 
 We are going to read in these positions using the same function as before. Out of interest, try to time this step on your computer, by wrapping the code with the `system.time()` function:
