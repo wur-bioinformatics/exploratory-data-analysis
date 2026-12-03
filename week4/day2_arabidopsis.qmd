@@ -326,41 +326,34 @@ mapView(x = accession_data2,
 
 All going well, it should have worked now! Now that we have a working version (hopefully!), it is time to apply the colour palette we developed to visualise the admixture groups.
 
+Save a copy of this version of `accession_data`:
+```{r}
+saveRDS(accession_data2, file = "accession_data2.RDS")
+```
+
+
 ::: {#exr-mapview2}
-### mapview plot
+### Admixture Groups plot
 
 -   Re-plot the geographic distribution of accessions using the `mapview::mapView()` function, colouring the points by admixture group using the same colour palette as before (i.e. consistent with the publication). Adjust the settings so that the points are fully opaque.
 :::
+
+If you are unable to complete this exercise yourself (after a reasonable attempt), please check Brightspace for code (filename `exercise12.4.R`). If it is not yet visible, please raise your hand.
 
 Your resulting plot should look something like the following:
 
 ![](images/sample_mapView_admixtures.png){fig-align="center" width="600"}
 
-To get some more practice on data manipulation and plotting, we now turn to the sequence provider column. As you will see, there are many different sequence providers, but we are only interested in looking at the distribution of providers that genotyped **at least 100** accessions. Everything else can be included in an extra category "Other".
-
-Regarding colours to use, you are asked to use the "Bright" qualitative palette developed by Paul Tol ([sronpersonalpages.nl/\~pault/](https://sronpersonalpages.nl/~pault/)), namely the colours **blue (4477AA)**, **green (228833)**, **yellow (CCBB44)**, **purple (AA3377)** and **grey (BBBBBB)**.
-
-::: {#exr-seq_provider}
-### Sequence providers
-
--   How many sequence providers appear more than 100 times in the dataset? What are their names?
-
--   Create a new column in your dataset for sequence provider, in which all providers that appear less than 100 times are combined into a single category "Other"
-
--   Using the (subsetted) 'Bright' palette in which the "Other" group is coloured grey, make a `mapview::mapView()` plot of the *Arabidopsis* accessions coloured by sequence provider.
-:::
-
-Your plot should look as follows:
-
-![](images/sample_mapView_sequencer.png){fig-align="center" width="600"}
 
 ## Phenotypic diversity {#sec-wk4d2_pheno_div}
 
-If time allows, we will now have a look at the phenotype dataset we downloaded earlier (on my computer this is a CSV file called 'values.csv'):
+If time still allows, we will have a quick look at the phenotype dataset we downloaded earlier (on my computer this is a CSV file called 'values.csv'):
 
 ```{r}
 pheno <- read.csv('values.csv', header = TRUE)
 ```
+
+Answer the following questions:
 
 ::: {#exr-ft_compare}
 ### FT trait comparison
@@ -372,11 +365,13 @@ pheno <- read.csv('values.csv', header = TRUE)
 -   One of the accessions has quite a high FT10 value (greater than 150 days). What is the name of the accession and where was it collected?
 :::
 
-We are going to once more visualise the geographic distribution of accessions, but this time coloured by flowering time.
+If you are unable to complete this exercise yourself (after a reasonable attempt), please check Brightspace for code (filename `exercise12.5.R`). If it is not yet visible, please raise your hand.
+
+Finally, we are going to once more visualise the geographic distribution of accessions, but this time coloured by flowering time.
 
 **Before proceeding, reflect on what *sort* of data flowering time is? (i.e. is it Sequential, Diverging, or Qualitative)?**
 
-Have a look again at the website of [Paul Tol](https://sronpersonalpages.nl/~pault/). A tweaked version of the *YlOrBr* scheme is suggested; choose this or another suitable colour scheme that is mentioned.
+If you have time, have a look again at the website of [Paul Tol](https://sronpersonalpages.nl/~pault/). A tweaked version of the *YlOrBr* scheme is suggested; choose this or another suitable colour scheme that is mentioned. *YlOrBr* is available in RColorBrewer (this is its name, just like 'Set1' that we used before).
 
 If you downloaded the flowering time data in a single file, you only have the phenotypic data and the accession IDs available (as well as a replicate ID that we do not use):
 
@@ -384,12 +379,24 @@ If you downloaded the flowering time data in a single file, you only have the ph
 head(pheno)
 ```
 
-In order to combine the phenotypic data with the geographic co-ordinates, we need to `merge()` the two datasets. Have a look at the help menu for the function and see whether you can create a merged dataset yourself.
+In order to combine the phenotypic data with the geographic co-ordinates, we need to `merge()` the two datasets. We can do this as follows:
+
+```{r}
+## Capture the merged dataset in a new data frame called ftmap:
+ftmap <- merge(x = pheno, y = accession_data2,
+               by.x = "accession_id", #this is the column to merge by in x
+               by.y = "ID")  #this is the column to merge by in y
+dim(ftmap)
+head(ftmap)
+saveRDS(ftmap, file = "ftmap.RDS") #save a copy
+```
+
+The new object `ftmap` that we have created contains both phenotypes (flowering time) and the longitude and latitude values we need for `mapview`. Try the final exercises if you have time:
 
 ::: {#exr-mapview_ft}
 ### mapview FT
 
--   Using an appropriate colour palette, produce a visual display of the geographic distribution of *Arabidopsis* accessions coloured by flowering time (either FT10 or FT16), again using `mapview::mapView()`.
+-   Using the *YlOrBr* colour palette, produce a visual display of the geographic distribution of *Arabidopsis* accessions coloured by flowering time (either FT10 or FT16), again using `mapview::mapView()`.
 
 *Hint: use the argument `zcol` to specify the column name you would like to use to define the colours on the points, and `col.regions` argument to supply the colour palette.*
 :::
@@ -398,3 +405,4 @@ In order to combine the phenotypic data with the geographic co-ordinates, we nee
 
 **As an additional exercise, fit a model that tries to predict FT16 from geographic location. Is this a good model? Why / why not? Could you suggest any improvements?**
 
+If you are unable to complete this exercise yourself (after a reasonable attempt), please check Brightspace for code (filename `exercise12.6.R`). If it is not yet visible, please raise your hand.
