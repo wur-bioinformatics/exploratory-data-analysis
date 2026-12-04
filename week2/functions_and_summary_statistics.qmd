@@ -200,11 +200,13 @@ custom_mean(corre_continuous$LDMC)
 
 ### Variance {#sec-variance}
 
-Where the mean describes the average value of a variable, the variance describes how much individual data points differ from the mean. More precisely, the variance is defined as the average of the squared differences between each observation and the mean (@eq-variance). In other words: for each value we compute how far it is from the mean, square this difference, and then average these squared deviations. In our example on leaf dry matter content, the variance quantifies how much individual plant species differ from the average leaf dry matter content. Note that squaring the difference has two important consequences: positive and negative differences contribute equally, and large differences contribute relatively more than small differences. A consequence of this last property is that the variance is relatively sensitive to outliers in the data.
+Where the mean describes the average value, the variance describes how much individual data points differ from the mean. More precisely, the variance is defined as the average of the squared differences between each observation and the mean (@eq-variance). In other words: for each value we compute how far it is from the mean, square this difference, and then average these squared deviations. In our example on leaf dry matter content, the variance quantifies how much individual plant species differ from the average leaf dry matter content. Note that squaring the difference has two important consequences: positive and negative differences contribute equally, and large differences contribute relatively more than small differences. A consequence of this last property is that the variance is relatively sensitive to outliers in the data.
 
 $$
 Variance(X) = \sigma^2 = \frac{1}{N}\sum_{i=1}^{n}{(\mu-x_i)^2}
 $$ {#eq-variance}
+
+Note that if we are calculating the variance from a sample rather than the complete set of values (which is typically the case when dealing with real-world data), we divide by $N - 1$ instead of $N$ to reduce the bias of the estimate.
 
 ### Standard deviation {#sec-stddev}
 
@@ -232,9 +234,9 @@ custom_variance <- function(input){
 
 ### Median
 
-The mean and variance summarize the data by combining all values using arithmetic operations. In contrast, some summary statistics depend only on the *relative order* of the values, not on how large or small individual observations are. These order-based statistics often behave more robustly when extreme values are present (in other words: they are less sensitive to outliers). In the following section we discuss the median (the striped blue line in @fig-summary-stats), its generalization into quantiles, and the accompanying interquartile range (the dotted blue lines in @fig-summary-stats).
+The mean and variance summarize the data by combining all values using arithmetic operations. In contrast, some summary statistics depend only on the *relative order* of the values, not on how large or small individual observations are. These order-based statistics often behave more robustly when extreme values are present (in other words: they are less sensitive to outliers. We cover the topic of outliers in more detail again in week 4, Chapter @sec-w4d1_intro). In the following section we discuss the median (the striped blue line in @fig-summary-stats), its generalization into quantiles, and the accompanying interquartile range (the dotted blue lines in @fig-summary-stats).
 
-The simplest and most direct interpretation of the median is that it represents the middle value of a variable. More precisely, the median is the value that splits the data into two equally sized parts when the observations are sorted. In other words: half of the observations are smaller than the median, and half are larger. In the example below this would mean that half of the plants have a leaf dry matter content below the median value of 0.24$g/g$, and half above.
+The simplest and most direct interpretation of the median is that it represents the middle value of a (sorted) set of numbers. More precisely, the median is the value that splits the data into two equally sized parts when the observations are sorted. In other words: half of the observations are smaller than the median, and half are larger. In the example below this would mean that half of the plants have a leaf dry matter content below the median value of 0.24$g/g$, and half above.
 
 ```{r}
 # Calculate the median leaf dry matter content
@@ -267,7 +269,7 @@ Quantiles generalize the idea of the median by describing values at fixed positi
 
 In this assignment you will implement the calculation of quantiles for a continuous variable. Once again, you can check your implementation by comparing to the built-in `quantile` function. Unlike the mean, calculating quantiles is not just a sequence of arithmetic. To help you get started, here are some pointers:
 
--   The number of elements in a collection can be calculated with `length`
+-   The number of elements in a collection can be calculated with the function `length`
 -   A collection can be sorted with `sort`
 -   Numbers can be rounded with `round`, the resulting integer can be used as an index
 
@@ -375,6 +377,7 @@ ggplot(data.frame(specific_leaf_area), aes(x = specific_leaf_area)) +
 ### Creating and interpreting a boxplot
 Create a boxplot for leaf dry matter content using the `corre_continuous` dataset and compare to @fig-summary-stats. Which summary statistics do you recognize? (You can use either base R `boxplot` or `ggplot` with the `geom_boxplot` geom.)
 :::
+
 ### Counts/proportions
 
 All the summary statistics we have discussed so far apply to numeric variables. Of course, not all data is numeric: one commonly encountered type of data is categorical. The most commonly used technique to summarize categorical data is to count the number of elements in each category, and potentially convert these counts into proportions. In the example below we use the built-in `table` and `proportions` functions to calculate counts and proportions respectively for how many species are known to be clonal.
@@ -391,7 +394,7 @@ proportions(table(corre_categorical$clonal))
 
 ### Putting it all together
 
-Throughout this chapter, we introduced summary statistics by first focusing on their individual roles and functions—such as `mean()` for central tendency, `sd()` and `var()` for spread, `median()` and `quantile()` for robustness against outliers, and counting functions for categorical data. While these functions are useful when you want a specific numerical result, R also provides a convenient way to combine several of these descriptive measures in a single step using the function `summary()`. For numeric data, `summary()` computes the minimum, first quartile, median, mean, third quartile, and maximum, bringing together measures of location and spread that you have already seen separately in this chapter. For categorical variables, the same function _switches behaviour_ and returns counts per category, which mirrors the tabulation-based summaries discussed earlier. As such, `summary()` acts as a compact overview function: it does not replace the individual summary statistics, but it provides a quick first impression of the data using a consistent and easy-to-interpret output.
+Throughout this chapter, we introduced summary statistics by first focusing on their individual roles and functions, such as `mean()` for central tendency, `sd()` and `var()` for spread, `median()` and `quantile()` for robustness against outliers, and counting functions for categorical data. While these functions are useful when you want a specific numerical result, R also provides a convenient way to combine several of these descriptive measures in a single step using the function `summary()`. For numeric data, `summary()` computes the minimum, first quartile, median, mean, third quartile, and maximum, bringing together measures of location and spread that you have already seen separately in this chapter. For categorical variables, the same function _switches behaviour_ and returns counts per category, which mirrors the tabulation-based summaries discussed earlier. As such, `summary()` acts as a compact overview function: it does not replace the individual summary statistics, but it provides a quick first impression of the data using a consistent and easy-to-interpret output.
 
 :::{#exr-summary}
 ### Putting all summary statistics into a single overview
@@ -400,7 +403,7 @@ Use the `summary()` function on both the `corre_categorical` and `corre_continuo
 
 :::{.callout-note appearance='simple'}
 ### A note on hypothesis testing
-In this chapter, we describe summary statistics mostly in the context of the _inspect_ step of the data science cycle (@tip-data-science-cycle). However, some of these summary statistics also appear in the _analyse_ step! In that context, some of these statistics are used in e.g. statistical hypothesis testing. A clear example is the __t-test__ (@eq-t-test), which uses the means and standard deviations to compute a p-value for a observed difference. The exact formulations of the statistical tests belong in a statistics course, and are outside of the scope of this book. However, here we show a formulation of the t-test as an example, and to highlight the appearance of the __mean__ and __standard deviation__. Note: here we use $\bar{x}$ and $s$ for the mean and standard deviation respectively. The symbols $\mu$ and $\sigma$ are typically used in formulas and theory but refer to ideal quantities rather than observations of a dataset (which would be part of a follow-up statistics course!).
+In this chapter, we describe summary statistics mostly in the context of the _inspect_ step of the data science cycle (@tip-data-science-cycle). However, some of these summary statistics also appear in the _analyse_ step! In that context, some of these statistics are used in e.g. statistical hypothesis testing. A clear example is the __t-test__ (@eq-t-test), which uses the means and standard deviations to compute a p-value for an observed difference. The exact formulations of the statistical tests belong in a statistics course, and are outside the scope of this book. However, here we show a formulation of the t-test as an example, and to highlight the appearance of the __mean__ and __standard deviation__. Note: here we use $\bar{x}$ and $s$ for the mean and standard deviation respectively. The symbols $\mu$ and $\sigma$ are typically used in formulas and theory but refer to ideal quantities rather than observations of a dataset (which would be part of a follow-up statistics course!).
 $$
 t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}}
 $$ {#eq-t-test}
@@ -429,7 +432,7 @@ summary(my_statistical_model)
 
 ```
 
-Although the function name is the same, the behavior differs. This is an example of _method dispatch_, where R selects the correct method based on the class of the object.
+Although the function name is the same, the behaviour differs. This is an example of _method dispatch_, where R selects the correct method based on the class of the object.
 
 For most data analysis workflows, it is not necessary to write your own object-oriented code. However, understanding that many R functions behave differently depending on object class helps explain why the same function call can produce different results in different contexts.
 
@@ -456,11 +459,11 @@ f()
 
 :::{#exr-scope}
 ### Thinking about scope
-In the example above `var1` and `var2` are available in the function scope (Verify how you know this is true!). Is `var2` available outside of the scope of the function (e.g. what happens if you try to print `var2` outside of the function?) 
+In the example above, `var1` and `var2` are available in the function scope (verify how you know this is true!). Is `var2` available outside of the scope of the function? (i.e. what happens if you try to print `var2` outside of the function?) 
 :::
 
 ### Vectorization {#sec-vectorization}
-Many quantitative operations and functions in R are _vectorized_. This means that the semantics of the operation are applied to a collection of elements individually, without having to write additional loops or other code 
+Many quantitative operations and functions in R are _vectorized_. This means that the semantics of the operation are applied to a collection of elements individually, without having to write additional loops or other code.
 
 ```{r}
 # Vectorization example, the square root is calculated for each number individually
