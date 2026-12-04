@@ -372,7 +372,7 @@ data <- read.table("CvixLerC9.loc")
 
 ```
 
-The end of this rather long Error message is informative - line 2 did not have 6 elements. The function `read.table()` expects data to be in a sqare format, not with unequal numbers of potential columns from one line to the next.
+The end of this rather long Error message is informative - line 2 did not have 6 elements. The function `read.table()` expects data to be in a square format, not with unequal numbers of potential columns from one line to the next.
 
 If you dig into the documentation for the function, you can see that there is an argument `skip` that we might use, skipping over perhaps the first seven or eight lines lines. Let's try it...
 
