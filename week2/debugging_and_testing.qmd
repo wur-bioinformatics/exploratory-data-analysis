@@ -210,7 +210,7 @@ mean(corre_continuous$leaf_dry_mass, na.rm = TRUE)
 # Exercise 5: Select all the entries for the grass family
 subset(corre_continuous, family = 'Poaceae')
 
-# Exercise 6: Calculate mean leaf are
+# Exercise 6: Calculate mean leaf area
 mean(corre_continuous$SLA)
 
 # Exercise 7: Select the leaf area for the 1,000th plant
@@ -262,7 +262,7 @@ As an example, we revisit @exr-mean-vs-median-all-traits: we want to compute the
 ```{r}
 # Example function that we are going to test
 mean_median_difference <- function(input){
-  # We compute the absolute difference so it doesn\'t matter which number is bigger
+  # We compute the absolute difference so it doesn't matter which number is bigger
   abs(mean(input, na.rm = TRUE) - median(input, na.rm = TRUE))
 }
 
@@ -295,7 +295,7 @@ if (test_output == known_output) {
 Create a few alternative testing datasets with known outputs, and use them with the simple testing code above. Also try out what happens when the known output does not match the test output.
 :::
 
-A careful observer might already have identified that our simple testing procedure that we describe above always does the same steps for every test you would design. This makes it a very good candidate for extracting the logic into a function, which is exactly what the [testthat](https://testthat.r-lib.org/index.html) package does! More precisely, the `testthat` package includes a lot of functionality for quickly and reproducibly writing unit tests, with functions that closely resemble the english language. This latter property makes for very readable testing code:
+A careful observer might already have identified that our simple testing procedure that we describe above always does the same steps for every test you would design. This makes it a very good candidate for extracting the logic into a function, which is exactly what the [testthat](https://testthat.r-lib.org/index.html) package does! More precisely, the `testthat` package includes a lot of functionality for quickly and reproducibly writing unit tests, with functions that closely resemble the English language. This latter property makes for very readable testing code:
 
 ```{r}
 # We implement the same test as before, but now with the testthat package, and including more test cases
@@ -332,7 +332,7 @@ In @exr-implement-warnings you implemented some warnings and errors for your cod
 ### Validating code {#sec-validating}
 In the previous section we looked at formally verifying the correctness of a piece of code. In other words, we answered the question "Does the code do what we programmed it to do?". This an important aspect of producing reliable analysis results, but is not the only thing that matters. In addition to formal correctness, you should also always think about whether it _makes sense_ what your code is doing. In this course, we call this __validating__: "Is the code solving the right problem?".
 
-For validation, we typically do not use automated procedures. Rather, we rely on external comparisons: this can be checking plausability of results with literature, but also submitting your code to expert- or peer review (This is in part why we do weekly code review sessions!). 
+For validation, we typically do not use automated procedures. Rather, we rely on external comparisons: this can be checking plausability of results with literature, but also submitting your code to expert- or peer review (this is in part why we do weekly code review sessions!). 
 
 Ultimately, you want your code to be both tested and validated (see @tbl-testing-validating), but it takes some time and effort before you get there! 
 
