@@ -46,7 +46,7 @@ function_name <- function(argument){ # <1>
   return(...)                        # <3>
 }                                    # <4>
 ```
-1. First line of a function definition, in this case the function is assigned to a variable named `function_name`. `{` indicates the opening of the function body.
+1. First line of a function definition, in this case the function is assigned to a variable named `function_name`. `{` indicates the opening of the function body. The keyword `function` is needed to tell R we are defining a function, followed by argument(s) between parentheses `(` and `)`. If there are multiple input arguments, these are separated by `,`. If we want to provide default settings for an argument we can do so, for example `verbose = TRUE` if often used as a function argument, to print out information to the console as the function is executing. 
 2. The function 'body' contains all the logic that will be executed upon function execution
 3. The return statement provides the result of the computation performed inside the function
 4. The function body is closed with `}`
@@ -147,22 +147,37 @@ In this section, we present the main summary statistics that you will use for su
 
 ### Mean
 
-Perhaps one of the simplest and most intuitive summary statistics is the mean (typically indicated with the greek letter $\mu$). The mean can be calculated as the sum of all values in a variable divided by the number of values in that variable (@eq-mean).
+Perhaps one of the simplest and most intuitive summary statistics is the mean (typically indicated with the greek letter $\mu$). The mean can be calculated as the sum of all values in a dataset divided by the number of values in that dataset (@eq-mean).
 
 $$
 Mean(X) = \mu = \frac{1}{N}\sum_{i=1}^{n}{x_i}
 $$ {#eq-mean}
 
-The simplest and most direct interpretation of the mean is that it represents the average value of a variable. A slightly more statistically oriented interpretation is that the mean represents the expected value. In other words: if you have no other information, the mean would be your best guess[^summary_statistics_and_functions-1] on average. In the example below this would mean that your best guess of the leaf dry matter content of a plant, without knowing anything else about that plant, would be 0.25$g/g$ (The blue solid line in @fig-summary-stats).
+The simplest and most direct interpretation of the mean is that it represents the average value of a set of values. A slightly more statistically oriented interpretation is that the mean represents the expected value. In other words: if you have no other information, the mean would be your best guess[^summary_statistics_and_functions-1] on average. In the example below this would imply that your best guess of the leaf dry matter content of a plant, without knowing anything else about that plant, would be 0.25$g/g$ (The blue solid line in @fig-summary-stats).
 
 [^summary_statistics_and_functions-1]: "Best guess" is kept informal here. A full probabilistic treatment exists, but is beyond the scope of this book
 
-Being a statistical programming language, R comes with a default function to calculate the mean:
+Being a statistical programming language, R comes with a default function to calculate the mean. We usually provide a vector as input, but it can also calculate the mean over other data objects like matrices or arrays, as long as the input is numeric:
 
 ```{r}
 # Calculate the average leaf dry matter content
 mean(corre_continuous$LDMC)
 ```
+
+Note that if there is a missing value in the input (`NA`), the mean will also be a missing value. We can demonstrate this simply as follows:
+
+```{r}
+test_LDMC <- corre_continuous$LDMC #copy the data into a new vector
+test_LDMC[10] <- NA # make the 10th element missing (for demonstration purposes)
+mean(test_LDMC)
+```
+
+The __default__ setting of the `mean` function is to return `NA` in such instances. Luckily, we can tell the function to ignore the missing value by using the "**r**e**m**ove missing values" argument (`na.rm = TRUE`):
+
+```{r}
+mean(test_LDMC, na.rm = TRUE)
+```
+
 
 :::{#nte-mean-implementation-example .callout-note appearance="simple"}
 ### Example: implementing the mean calculation in a custom function
