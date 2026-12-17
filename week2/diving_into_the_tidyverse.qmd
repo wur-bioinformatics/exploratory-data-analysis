@@ -64,7 +64,7 @@ In practice, `dplyr` and `tidyr` are almost always used together. From the userâ
 
 :::{#tip-dplyr-vs-base-r .callout-tip appearance='simple'}
 ### Comparing dplyr with base R
-Any operation that can be performed with the tidyverse can in principle also be performed with base R. The tidyverse should mostly result in code that is more natural to read for humans, making it easier to follow which steps are being taken. The following examples compute the exact same summaries, twice in base R, and twice using dplyr verbs (once with and once without the pipe operator).
+Any operation that can be performed with the tidyverse can in principle also be performed with base R. The tidyverse should mostly result in code that is more natural to read for humans, making it easier to follow which steps are being taken. The following examples compute the exact same summaries, first in base R, and then using `dplyr` verbs (once with and once without the pipe operator).
 
 #### Base R
 ```{r}
@@ -86,14 +86,13 @@ result
 
 #### Base R using tapply
 ```{r}
-# Base R function has a useful function tapply, for applying a function (like mean) to a (numeric) vector after
-# splitting by one or more grouping variables:
+# Base R function has a useful function tapply, for applying a function (like mean) 
+# to a (numeric) vector after splitting by one or more grouping variables:
 
 tapply(grassland_traits_environment$ld,
        grassland_traits_environment$life_history,
        mean, na.rm = TRUE)
 ```
-
 
 #### dplyr
 ```{r}
@@ -122,7 +121,7 @@ summarise(group_by(drop_na(grassland_traits_environment), life_history), mean_ld
 
 :::{#exr-comparing-tidyverse-and-base-r}
 ### Compare dplyr and base R results
-In @tip-dplyr-vs-base-r there are four examples of the same analysis, two in base R and two using dplyr. For three of these, you'll notice the numbers are the same, but the `tapply` approach gives a somewhat different result. Can you figure out why? Hint: think about out how missing entries are handled.
+In @tip-dplyr-vs-base-r there are four examples of the same analysis, two in base R and two using dplyr. For three of these, you'll notice the numbers are the same, but the `tapply` approach gives a somewhat different result. Can you figure out why? *Hint: think about out how missing entries are handled.*
 
 The first base R approach returns a regular dataframe, while the `dplyr` approaches both return a 'tibble' (if you want you can verify this by copying and pasting the corresponding code). Tibbles are also part of the tidyverse, take a look at the [tibble homepage](https://tibble.tidyverse.org/) and describe the main differences with regular dataframes.
 
@@ -146,9 +145,9 @@ A data visualization according to the grammar of graphics in ggplot2 is built up
 - Facets: split up the data
 - Themes: style choices for e.g. background colors, line widths, etc.
 
-The different elements of a ggplot2 visualization are implemented in corresponding functions: the `ggplot()` function takes care of the defaults, the other elements often have _prefixed_ functions indicating there role: `geom_*()`, `facet_*()`, `coord_*()`, or `theme_*()`.
+The different elements of a ggplot2 visualization are implemented in corresponding functions: the `ggplot()` function takes care of the defaults, the other elements often have _prefixed_ functions indicating their role: `geom_*()`, `facet_*()`, `coord_*()`, or `theme_*()`.
 
-Unlike `dplyr` and `tidyr`, `ggplot2` elements are _not_ combined with the pipe operator. This follows the convention of making tidyverse language match natural language: different elements are __added__ to the plot, so `ggplot2` elements are combined with the `+` operator. Furthermore, where there are often one-to-one base R implementations of `dplyr` and `tidyr` pipelines, the same is not true for `ggplot2`: base R hase good default plotting functions, but `ggplot2` offers clear improvements in capability and flexibility.
+Unlike `dplyr` and `tidyr`, `ggplot2` elements are _not_ combined with the pipe operator. This follows the convention of making tidyverse language match natural language: different elements are __added__ to the plot, so `ggplot2` elements are combined with the `+` operator. Furthermore, where there are often one-to-one base R implementations of `dplyr` and `tidyr` pipelines, the same is not true for `ggplot2`: base R has good default plotting functions, but `ggplot2` offers clear improvements in capability and flexibility.
 
 :::{#exr-recreate-warmerdam-plots}
 ### Revisit tidyverse code from week 1
@@ -157,7 +156,7 @@ In @exr-forplot you were presented with code that made extensive use of the tidy
 Using tidyverse concepts, do the following:
 
 - Load the day1 dataset (`BIF20806_Warmerdam_dataset.txt`), you can find this on the week1 BrightSpace
-- Select only the following plant genotypes: 'Col-0','Bay-0','Ler-1','Hey-1'. Hint: you can use the `filter()` function and make use of the `%in%` operator.
+- Select only the following plant genotypes: 'Col-0', 'Bay-0', 'Ler-1', 'Hey-1'. Hint: you can use the `filter()` function and make use of the `%in%` operator.
 - Make a ggplot2 boxplot with the datapoints added as points, put the plant genotype on the X-axis and use the plant genotype for color.
 
 Which genotype has the highest eggmass? Which has the most observations? What would you do if you wanted to plot a few other genotypes (Hint: @sec-functions)?
@@ -187,7 +186,7 @@ __Code__ for the following operations:
 - A correlation analysis of stem length and plant width ('Stengellengte' and 'Plantbreedte' in the dataset)
 - A boxplot visualizing the distribution of soil acidity ('Zuurgraad') across different soil types ('Bodemtype')
 
-__Text__ with the following interpretations/explanations:
+__Text__ with the following interpretations / explanations:
 
 - A brief description of what the dataset looks like: size, variables, summary statistics
 - Interpretations for the correlation analysis and visualization
