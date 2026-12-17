@@ -64,7 +64,7 @@ In practice, `dplyr` and `tidyr` are almost always used together. From the userâ
 
 :::{#tip-dplyr-vs-base-r .callout-tip appearance='simple'}
 ### Comparing dplyr with base R
-Any operation that can be performed with the tidyverse can in principle also be performed with base R. The tidyverse should mostly result in code that is more natural to read for humans, making it easier to follow which steps are being taken. The following examples compute the exact same summaries, once in base R, and twice using dplyr verbs (once with and once without the pipe operator).
+Any operation that can be performed with the tidyverse can in principle also be performed with base R. The tidyverse should mostly result in code that is more natural to read for humans, making it easier to follow which steps are being taken. The following examples compute the exact same summaries, twice in base R, and twice using dplyr verbs (once with and once without the pipe operator).
 
 #### Base R
 ```{r}
@@ -83,6 +83,17 @@ result <- data.frame(
 
 result
 ```
+
+#### Base R using tapply
+```{r}
+# Base R function has a useful function tapply, for applying a function (like mean) to a (numeric) vector after
+# splitting by one or more grouping variables:
+
+tapply(grassland_traits_environment$ld,
+       grassland_traits_environment$life_history,
+       mean, na.rm = TRUE)
+```
+
 
 #### dplyr
 ```{r}
@@ -111,9 +122,11 @@ summarise(group_by(drop_na(grassland_traits_environment), life_history), mean_ld
 
 :::{#exr-comparing-tidyverse-and-base-r}
 ### Compare dplyr and base R results
-In @tip-dplyr-vs-base-r there are three examples of the same analysis, one in base R and two using dplyr. You'll notice the numbers are the same, but that one returns a regular dataframe and the others return a 'tibble' (if you want you can verify this by copying and pasting the corresponding code). Tibbles are also part of the tidyverse, take a look at the [tibble homepage](https://tibble.tidyverse.org/) and describe the main differences with regular dataframes.
+In @tip-dplyr-vs-base-r there are four examples of the same analysis, two in base R and two using dplyr. For three of these, you'll notice the numbers are the same, but the `tapply` approach gives a somewhat different result. Can you figure out why? Hint: think about out how missing entries are handled.
 
-Which `dplyr` version of the code do you prefer and why?
+The first base R approach returns a regular dataframe, while the `dplyr` approaches both return a 'tibble' (if you want you can verify this by copying and pasting the corresponding code). Tibbles are also part of the tidyverse, take a look at the [tibble homepage](https://tibble.tidyverse.org/) and describe the main differences with regular dataframes.
+
+Which version of the code do you prefer and why?
 :::
 
 ## GGplot2
